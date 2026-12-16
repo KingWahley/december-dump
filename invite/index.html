@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="invite.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script defer src="../config.js"></script>
   <script defer src="invite.js"></script>
 </head>
@@ -67,10 +67,7 @@
       </div>
 
       <div class="envelope-controls">
-        <p class="envelope-instruction" id="envelopeInstruction">Open the seal to reveal your invitation.</p>
-        <button type="button" class="envelope-text-trigger" id="envelopeTextTrigger">
-          Open Invitation
-        </button>
+        <p class="envelope-instruction" id="envelopeInstruction">Opening your invitation…</p>
       </div>
     </section>
 
@@ -142,13 +139,11 @@
             <p class="confirmed-timestamp hidden" id="confirmedTimestamp"></p>
           </div>
 
-          <!-- Scannable Entry Barcode (encodes invitation_reference only, never the secret token) -->
-          <div class="card-barcode-box hidden" id="cardBarcodeBox" aria-label="Scannable invitation barcode">
-            <span class="card-barcode-label">ENTRY PASS BARCODE</span>
-            <div class="card-barcode-canvas">
-              <svg id="cardBarcodeSvg" role="img" aria-label="Invitation barcode"></svg>
-            </div>
-            <span class="card-barcode-ref" id="cardBarcodeRef"></span>
+          <!-- Scannable Entry QR Code (encodes invitation_reference only, never the secret token) -->
+          <div class="card-qr-box hidden" id="cardQrBox" aria-label="Scannable invitation QR code">
+            <span class="card-qr-label">ENTRY PASS QR CODE</span>
+            <div class="card-qr-canvas" id="cardQrCanvas" role="img" aria-label="Invitation QR code"></div>
+            <span class="card-qr-ref" id="cardQrRef"></span>
           </div>
 
           <div class="stationery-ornament stationery-ornament-bottom" aria-hidden="true">

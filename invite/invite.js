@@ -166,14 +166,14 @@
     }
 
     $('cardDetailsList').classList.toggle('hidden', !hasAnyDetail);
-    renderInvitationBarcode(inv.invitation_reference);
+    renderInvitationQrCode(inv.invitation_reference);
   }
 
-  function renderInvitationBarcode(reference) {
-    const box = $('cardBarcodeBox');
-    const svg = $('cardBarcodeSvg');
-    const refEl = $('cardBarcodeRef');
-    if (!box || !svg || !refEl) return;
+  function renderInvitationQrCode(reference) {
+    const box = $('cardQrBox');
+    const canvasWrap = $('cardQrCanvas');
+    const refEl = $('cardQrRef');
+    if (!box || !canvasWrap || !refEl) return;
 
     const cleanRef = String(reference || '').trim().toUpperCase();
     if (!cleanRef) {
@@ -182,18 +182,18 @@
     }
 
     refEl.textContent = cleanRef;
+    canvasWrap.innerHTML = '';
     box.classList.remove('hidden');
 
-    if (typeof window.JsBarcode === 'function') {
+    if (typeof window.QRCode === 'function') {
       try {
-        window.JsBarcode(svg, cleanRef, {
-          format: 'CODE128',
-          lineColor: '#111111',
-          background: '#ffffff',
-          width: 2,
-          height: 62,
-          displayValue: false,
-          margin: 8,
+        new window.QRCode(canvasWrap, {
+          text: cleanRef,
+          width: 176,
+          height: 176,
+          colorDark: '#111111',
+          colorLight: '#ffffff',
+          correctLevel: window.QRCode.CorrectLevel.M,
         });
       } catch {
         // Fallback: reference text remains visible below
@@ -223,16 +223,32 @@
 
   function showEnvelopeStage(inv) {
     hideAllSections();
+    isOpening = false;
+    const stage = $('stageEnvelope');
+    stage.classList.remove('is-opening', 'is-flap-open', 'is-card-rising', 'is-receding');
+
+    const sealBtn = $('waxSealBtn');
+    if (sealBtn) sealBtn.disabled = false;
+
     $('envGuestName').textContent = inv.guest_full_name || '';
     $('envInnerEvent').textContent = inv.event?.name || '';
     populateCardContent(inv);
 
-    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-    $('envelopeInstruction').textContent = isTouch
-      ? 'Tap the seal to reveal your invitation.'
-      : 'Open the seal to reveal your invitation.';
+    const instructionEl = $('envelopeInstruction');
+    if (instructionEl) {
+      instructionEl.textContent = 'Opening your invitation…';
+    }
 
-    $('stageEnvelope').classList.remove('hidden');
+    stage.classList.remove('hidden');
+
+    // Auto-start the envelope opening animation so guests who clicked "Open Invitation"
+    // in their email go straight into the reveal without having to click a second time.
+    const delayMs = prefersReducedMotion() ? 0 : 450;
+    window.requestAnimationFrame(() => {
+      setTimeout(() => {
+        void handleOpenEnvelope();
+      }, delayMs);
+    });
   }
 
   function showCardDirectly(inv, alreadyAccepted) {
@@ -256,9 +272,7 @@
     isOpening = true;
 
     const sealBtn = $('waxSealBtn');
-    const textBtn = $('envelopeTextTrigger');
     if (sealBtn) sealBtn.disabled = true;
-    if (textBtn) textBtn.disabled = true;
 
     // Record deliberate envelope opening on the server (non-blocking for smooth animation, recoverable on accept)
     const openPromise = callPublicEndpoint('open-special-invitation', activeToken).catch(() => null);
@@ -366,7 +380,6 @@
     activeToken = extractTokenFromUrl();
 
     $('waxSealBtn')?.addEventListener('click', handleOpenEnvelope);
-    $('envelopeTextTrigger')?.addEventListener('click', handleOpenEnvelope);
     $('acceptInviteBtn')?.addEventListener('click', handleAcceptInvitation);
     $('statusRetryBtn')?.addEventListener('click', loadInvitation);
 

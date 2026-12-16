@@ -685,7 +685,7 @@
   }
   function renderSpecialInviteVerifyResult(inv, ev) {
     if (!inv) {
-      $('verifyResult').innerHTML = '<div class="verify-missing"><strong>Special invitation not found.</strong><br>No special invitation matches that barcode reference.</div>';
+      $('verifyResult').innerHTML = '<div class="verify-missing"><strong>Special invitation not found.</strong><br>No special invitation matches that QR code reference.</div>';
       return;
     }
     const expired = inv.response_status === 'expired' || (inv.response_status !== 'accepted' && inv.response_status !== 'revoked' && inv.expires_at && new Date(inv.expires_at).getTime() <= Date.now());
