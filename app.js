@@ -645,7 +645,7 @@
   }
   function extractTicketId(raw) {
     const text = String(raw || '').trim();
-    const match = text.match(/TKT-[A-Z0-9-]+/i);
+    const match = text.match(/(?:TKT|INV)-[A-Z0-9-]+/i);
     return (match ? match[0] : text).toUpperCase();
   }
   async function lookupAndVerify(rawId) {
@@ -655,8 +655,23 @@
     const btn = $('verifyButton'); setBusy(btn, true, 'Checking…');
     state.verifyTicket = null;
     $('verifyResult').classList.remove('hidden');
-    $('verifyResult').innerHTML = '<p>Searching ticket records…</p>';
+    $('verifyResult').innerHTML = '<p>Searching records…</p>';
     try {
+      if (id.startsWith('INV-') && isLive) {
+        const { data: inv, error: invErr } = await state.client
+          .from('special_invitations')
+          .select('id, event_id, full_name, email, invitation_reference, response_status, delivery_status, opened_at, accepted_at, expires_at')
+          .eq('invitation_reference', id)
+          .maybeSingle();
+        if (invErr) throw invErr;
+        let eventRow = null;
+        if (inv?.event_id) {
+          const { data: ev } = await state.client.from('events').select('event_name, event_date, venue').eq('id', inv.event_id).maybeSingle();
+          eventRow = ev;
+        }
+        renderSpecialInviteVerifyResult(inv, eventRow);
+        return;
+      }
       let ticket;
       if (isLive) {
         const { data, error } = await state.client.from('tickets').select('*').eq('ticket_id', id).maybeSingle();
@@ -665,8 +680,30 @@
       } else ticket = state.tickets.find((t) => t.ticket_id.toUpperCase() === id);
       state.verifyTicket = ticket || null;
       renderVerifyResult(ticket);
-    } catch (err) { $('verifyResult').innerHTML = `<div class="verify-missing">Could not verify ticket: ${h(err.message)}</div>`; }
+    } catch (err) { $('verifyResult').innerHTML = `<div class="verify-missing">Could not verify code: ${h(err.message)}</div>`; }
     finally { setBusy(btn, false); }
+  }
+  function renderSpecialInviteVerifyResult(inv, ev) {
+    if (!inv) {
+      $('verifyResult').innerHTML = '<div class="verify-missing"><strong>Special invitation not found.</strong><br>No special invitation matches that barcode reference.</div>';
+      return;
+    }
+    const expired = inv.response_status === 'expired' || (inv.response_status !== 'accepted' && inv.response_status !== 'revoked' && inv.expires_at && new Date(inv.expires_at).getTime() <= Date.now());
+    const revoked = inv.response_status === 'revoked';
+    const accepted = inv.response_status === 'accepted';
+    const invalid = revoked || expired;
+    const heading = revoked ? 'Invitation revoked' : expired ? 'Invitation expired' : accepted ? 'Valid Special Invite (Accepted)' : 'Special Invite (Not yet accepted)';
+    const note = revoked ? 'This invitation has been revoked and is not valid.' : expired ? 'This invitation has expired.' : accepted ? 'This guest has confirmed attendance via Special Invites.' : 'This invitation is active but has not been accepted yet.';
+    const headIcon = invalid ? 'x-circle' : accepted ? 'check-circle-2' : 'alert-triangle';
+    const statusLabel = revoked ? 'Revoked' : expired ? 'Expired' : accepted ? 'Accepted' : inv.response_status === 'opened' ? 'Opened · awaiting acceptance' : 'Pending · awaiting acceptance';
+    $('verifyResult').innerHTML = `<div class="verify-result-head"><span class="${invalid || !accepted ? 'bad-head' : ''}"><i data-lucide="${headIcon}"></i></span><div><h3>${heading}</h3><p>${note}</p></div></div><div class="verify-details"><div class="verify-detail"><small>Invited guest</small><strong>${h(inv.full_name)}</strong></div><div class="verify-detail"><small>Pass type</small><strong>Special Invitation</strong></div><div class="verify-detail"><small>Invitation reference</small><strong>${h(inv.invitation_reference)}</strong></div><div class="verify-detail"><small>Response status</small><strong>${h(statusLabel)}</strong></div><div class="verify-detail"><small>Email</small><strong>${h(inv.email || 'Not provided')}</strong></div><div class="verify-detail"><small>Accepted at</small><strong>${inv.accepted_at ? h(formatCreated(inv.accepted_at)) : 'Not yet accepted'}</strong></div><div class="verify-detail"><small>Event</small><strong>${h(ev?.event_name || state.settings.event_name || 'Event')}</strong></div><div class="verify-detail"><small>Event date</small><strong>${h(formatDate(ev?.event_date || state.settings.event_date))}</strong></div></div><div class="verify-cta"><button class="btn btn-outline" id="scanAnotherButton"><i data-lucide="scan-line"></i> Scan another code</button></div>`;
+    refreshIcons($('verifyResult'));
+    $('scanAnotherButton')?.addEventListener('click', () => {
+      $('verifyInput').value = '';
+      $('verifyResult').classList.add('hidden');
+      $('verifyResult').innerHTML = '';
+      void startScanner();
+    });
   }
   async function verifyTicket(e) {
     e.preventDefault();

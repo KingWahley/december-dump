@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="invite.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script defer src="../config.js"></script>
   <script defer src="invite.js"></script>
 </head>
@@ -130,6 +131,15 @@
             <p class="confirmed-body" id="confirmedBody"></p>
             <p class="confirmed-closing">We look forward to welcoming you.</p>
             <p class="confirmed-timestamp hidden" id="confirmedTimestamp"></p>
+          </div>
+
+          <!-- Scannable Entry Barcode (encodes invitation_reference only, never the secret token) -->
+          <div class="card-barcode-box hidden" id="cardBarcodeBox" aria-label="Scannable invitation barcode">
+            <span class="card-barcode-label">ENTRY PASS BARCODE</span>
+            <div class="card-barcode-canvas">
+              <svg id="cardBarcodeSvg" role="img" aria-label="Invitation barcode"></svg>
+            </div>
+            <span class="card-barcode-ref" id="cardBarcodeRef"></span>
           </div>
 
           <div class="stationery-ornament stationery-ornament-bottom" aria-hidden="true">

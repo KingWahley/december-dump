@@ -35,7 +35,7 @@ Deno.serve(async (req: Request) => {
 
   const { data: inv, error: lookupError } = await serviceClient
     .from("special_invitations")
-    .select("full_name, response_status, opened_at, accepted_at, expires_at, event_id")
+    .select("full_name, invitation_reference, response_status, opened_at, accepted_at, expires_at, event_id")
     .eq("token_hash", tokenHash)
     .maybeSingle();
 
@@ -78,6 +78,7 @@ Deno.serve(async (req: Request) => {
     invitation: {
       guest_full_name: inv.full_name,
       guest_first_name: extractFirstName(inv.full_name),
+      invitation_reference: inv.invitation_reference,
       response_status: inv.response_status,
       opened_at: inv.opened_at,
       accepted_at: inv.accepted_at,

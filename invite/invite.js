@@ -166,6 +166,39 @@
     }
 
     $('cardDetailsList').classList.toggle('hidden', !hasAnyDetail);
+    renderInvitationBarcode(inv.invitation_reference);
+  }
+
+  function renderInvitationBarcode(reference) {
+    const box = $('cardBarcodeBox');
+    const svg = $('cardBarcodeSvg');
+    const refEl = $('cardBarcodeRef');
+    if (!box || !svg || !refEl) return;
+
+    const cleanRef = String(reference || '').trim().toUpperCase();
+    if (!cleanRef) {
+      box.classList.add('hidden');
+      return;
+    }
+
+    refEl.textContent = cleanRef;
+    box.classList.remove('hidden');
+
+    if (typeof window.JsBarcode === 'function') {
+      try {
+        window.JsBarcode(svg, cleanRef, {
+          format: 'CODE128',
+          lineColor: '#111111',
+          background: '#ffffff',
+          width: 2,
+          height: 62,
+          displayValue: false,
+          margin: 8,
+        });
+      } catch {
+        // Fallback: reference text remains visible below
+      }
+    }
   }
 
   function showAcceptedState(inv, acceptedAtIso) {
