@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+  <defs>
+    <radialGradient id="waxBase" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#b63840"/>
+      <stop offset="55%" stop-color="#8b1f26"/>
+      <stop offset="100%" stop-color="#5d1117"/>
+    </radialGradient>
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0d9a8"/>
+      <stop offset="50%" stop-color="#c49c54"/>
+      <stop offset="100%" stop-color="#8c6a2e"/>
+    </linearGradient>
+    <filter id="waxShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#3a0a0e" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+  <!-- Organic wax edge -->
+  <path filter="url(#waxShadow)" fill="url(#waxBase)" d="M60 6 C72 5, 84 10, 94 18 C104 26, 112 38, 113 52 C115 65, 110 79, 101 90 C92 101, 78 111, 63 113 C48 115, 33 110, 22 99 C11 88, 6 73, 7 58 C8 43, 14 29, 24 20 C34 11, 47 7, 60 6 Z"/>
+  <!-- Outer embossed gold ring -->
+  <circle cx="60" cy="60" r="42" fill="none" stroke="url(#goldRim)" stroke-width="2.4" opacity="0.85"/>
+  <!-- Inner impressed ring -->
+  <circle cx="60" cy="60" r="35" fill="none" stroke="#f3dfb6" stroke-width="1" opacity="0.45"/>
+  <!-- Monogram crest -->
+  <text x="60" y="67" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" letter-spacing="2.5" fill="#f7e7c4">VIP</text>
+</svg>

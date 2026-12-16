@@ -8,7 +8,7 @@
   const isLive = Boolean(cfg.supabaseUrl?.trim() && cfg.supabaseAnonKey?.trim());
   const storageKey = 'mge-tickets-v1';
   const settingsKey = 'mge-event-settings-v1';
-  const labels = { dashboard: 'Overview', create: 'Create Ticket', tickets: 'All Tickets', verify: 'Verify Ticket', settings: 'Settings' };
+  const labels = { dashboard: 'Overview', create: 'Create Ticket', tickets: 'All Tickets', verify: 'Verify Ticket', 'special-invites': 'Special Invites', settings: 'Settings' };
   const defaultSettings = { event_name: 'THE GRAND EXPERIENCE', event_date: '', venue: 'Your event venue' };
   const state = {
     client: null, tickets: [], activeView: 'dashboard',
@@ -128,6 +128,7 @@
     $('appRoot').classList.remove('hidden');
     await loadEvent();
     await loadTickets();
+    window.SpecialInvitesModule?.onAuthChange?.(true);
   }
   async function login(e) {
     e.preventDefault();
@@ -153,6 +154,7 @@
     state.loggedIn = false;
     state.eventId = null;
     state.tickets = [];
+    window.SpecialInvitesModule?.onAuthChange?.(false);
     showLogin();
     $('loginPassword').value = '';
   }
@@ -190,12 +192,15 @@
   function go(view) {
     if (!labels[view]) return;
     if (view !== 'verify') stopScanner();
+    const prevView = state.activeView;
     state.activeView = view;
     document.querySelectorAll('.view').forEach((el) => el.classList.toggle('active', el.id === `view-${view}`));
     document.querySelectorAll('.nav-link').forEach((el) => el.classList.toggle('active', el.dataset.view === view));
     $('headerPage').textContent = labels[view];
     closeMenu();
     if (view === 'create') updateLivePreview();
+    if (prevView === 'special-invites' && view !== 'special-invites') window.SpecialInvitesModule?.onViewDeactivated?.();
+    if (view === 'special-invites') window.SpecialInvitesModule?.onViewActivated?.();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function newDraft() {
@@ -947,6 +952,7 @@
     state.settings=next;
     setStorage(settingsKey,state.settings);
     updateLivePreview();
+    window.SpecialInvitesModule?.onEventUpdated?.();
     toast('Event details saved. Previously issued tickets are unchanged.');
   }
   function openMenu() { $('sidebar').classList.add('open');$('mobileShade').classList.remove('hidden'); }
@@ -992,6 +998,16 @@
     $('deleteTicketButton').addEventListener('click',()=>deleteTicket(state.selected?.ticket_id, $('deleteTicketButton')));
     $('createAnotherButton').addEventListener('click',()=>{closeModal('readyModal');newDraft();go('create');});
   }
+  // Read-only additive bridge for isolated feature modules (e.g. Special Invites).
+  window.MGE_APP_BRIDGE = Object.freeze({
+    isLive,
+    getClient: () => state.client,
+    getUser: () => state.user,
+    getActiveEvent: () => ({ id: state.eventId, ...state.settings }),
+    toast,
+    refreshIcons
+  });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init);
   else init();
 })();

@@ -16,6 +16,9 @@ build/
 *.log
 npm-debug.log*
 
+# Supabase CLI local temp files
+supabase/.temp/
+
 # Editor & OS files
 .vscode/
 .idea/

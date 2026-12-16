@@ -1,0 +1,574 @@
+/* ==========================================================================
+   Special Invites Admin Module — Strictly Scoped Styles
+   Namespace: .special-invites*, .special-invite-*
+   Zero global overrides; reuses MGE design tokens from styles.css.
+   ========================================================================== */
+
+.special-invites-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 21px;
+}
+
+.special-invites-stat-grid .stat-card {
+  min-height: 136px;
+  padding: 20px 20px 18px;
+}
+
+.special-invites-stat-icon-gold {
+  color: #a87b2d;
+  background: #fdf6e7;
+}
+
+.special-invites-panel {
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.special-invites-toolbar {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.special-invites-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.special-invites-toolbar-row .search-field {
+  flex: 1 1 240px;
+}
+
+.special-invites-filter-select,
+.special-invites-filter-date {
+  background: #fff;
+  border: 1px solid #e1e6ee;
+  border-radius: 9px;
+  color: #253550;
+  min-height: 41px;
+  padding: 8px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  outline: none;
+  transition: border 0.15s, box-shadow 0.15s;
+}
+
+.special-invites-filter-select:focus,
+.special-invites-filter-date:focus {
+  border-color: #629cf3;
+  box-shadow: 0 0 0 3px #eaf2ff;
+}
+
+.special-invites-date-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #6b798d;
+  font-weight: 700;
+}
+
+.special-invites-table {
+  min-width: 960px;
+}
+
+.special-invites-guest-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.special-invites-ref {
+  font-family: Manrope, sans-serif;
+  font-size: 10px;
+  color: #7c8ca3;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+}
+
+.special-invites-email {
+  color: #53637a;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.special-invites-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.special-invites-badge .lucide {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.4;
+}
+
+.special-invites-badge-pending {
+  background: #f2f5fa;
+  color: #5c6e89;
+}
+
+.special-invites-badge-sent {
+  background: #edf4ff;
+  color: #2968c8;
+}
+
+.special-invites-badge-opened {
+  background: #f5edff;
+  color: #7a4ec2;
+}
+
+.special-invites-badge-accepted {
+  background: #e7faf2;
+  color: #11835e;
+}
+
+.special-invites-badge-expired {
+  background: #f4f5f7;
+  color: #6e7987;
+}
+
+.special-invites-badge-revoked {
+  background: #fff1f1;
+  color: #b83a3a;
+}
+
+.special-invites-badge-failed {
+  background: #fff2e8;
+  color: #c25b1c;
+}
+
+.special-invites-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-top: 1px solid #f0f2f5;
+  color: #708096;
+  font-size: 11px;
+}
+
+.special-invites-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.special-invites-pagination-info {
+  font-size: 11px;
+  font-weight: 700;
+  color: #53637a;
+  padding: 0 4px;
+}
+
+.special-invites-notice {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #fff9ec;
+  border: 1px solid #f4dfae;
+  color: #7e5c1f;
+  font-size: 12px;
+  line-height: 1.65;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.special-invites-notice .lucide {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: none;
+}
+
+.special-invites-realtime-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #168466;
+  background: #ebfff5;
+  border: 1px solid #c5f0da;
+  border-radius: 999px;
+  padding: 5px 10px;
+}
+
+.special-invites-realtime-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22b27d;
+}
+
+/* Modals */
+.special-invite-modal {
+  max-width: 560px;
+}
+
+.special-invite-modal-wide {
+  max-width: 680px;
+}
+
+.special-invite-modal-error {
+  color: #b54040;
+  background: #fff0ef;
+  border: 1px solid #fbd6d4;
+  padding: 11px 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.special-invite-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  background: #f8fafd;
+  border: 1px solid #edf1f7;
+  border-radius: 11px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.special-invite-detail-item small {
+  display: block;
+  color: #8c98aa;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 5px;
+}
+
+.special-invite-detail-item strong {
+  display: block;
+  font-size: 12px;
+  color: #1e2d45;
+  overflow-wrap: anywhere;
+}
+
+.special-invite-activity-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #253550;
+  margin-bottom: 12px;
+  letter-spacing: 0.2px;
+}
+
+.special-invite-activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.special-invite-activity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #fbfcfe;
+  border: 1px solid #eef1f6;
+  border-radius: 9px;
+  font-size: 11.5px;
+}
+
+.special-invite-activity-label {
+  font-weight: 700;
+  color: #263650;
+}
+
+.special-invite-activity-time {
+  color: #7d8b9e;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Preview Modal Luxury Stationery Stage */
+.special-invite-preview-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0f6ff;
+  border: 1px solid #d9e8ff;
+  color: #345c91;
+  border-radius: 9px;
+  padding: 10px 13px;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.special-invite-preview-tabs {
+  display: inline-flex;
+  background: #f1f4f9;
+  padding: 4px;
+  border-radius: 9px;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.special-invite-preview-tab {
+  border: 0;
+  background: transparent;
+  color: #5b6b82;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 7px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.special-invite-preview-tab.active {
+  background: #fff;
+  color: #142038;
+  box-shadow: 0 2px 6px rgba(15, 25, 42, 0.08);
+}
+
+.special-invite-preview-stage {
+  background: radial-gradient(circle at 50% 25%, #faf6ee 0%, #eee6d7 100%);
+  border: 1px solid #e2d5be;
+  border-radius: 13px;
+  padding: 32px 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 360px;
+}
+
+.special-invite-envelope-preview {
+  width: 100%;
+  max-width: 410px;
+  background: #f7f1e5;
+  border: 1px solid #dac8a7;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(34, 27, 17, 0.14);
+  overflow: hidden;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1e232b;
+}
+
+.special-invite-envelope-preview-flap {
+  background: linear-gradient(180deg, #ede3cf 0%, #f3ebd9 100%);
+  border-bottom: 1px solid #decfb2;
+  padding: 24px 20px 30px;
+}
+
+.special-invite-envelope-preview-kicker {
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #93743f;
+  font-weight: 700;
+}
+
+.special-invite-envelope-preview-seal {
+  width: 54px;
+  height: 54px;
+  margin: -27px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ad3038 0%, #7f1c22 72%, #5f1217 100%);
+  border: 2.5px solid #c39c58;
+  color: #faeed5;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 14px rgba(96, 20, 26, 0.32);
+}
+
+.special-invite-envelope-preview-body {
+  padding: 18px 24px 26px;
+}
+
+.special-invite-envelope-preview-sub {
+  font-size: 12px;
+  font-style: italic;
+  color: #6e624d;
+  margin-bottom: 6px;
+}
+
+.special-invite-envelope-preview-name {
+  font-size: 22px;
+  color: #1d222a;
+  margin-bottom: 12px;
+  word-break: break-word;
+}
+
+.special-invite-envelope-preview-hint {
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #9a7b42;
+  font-weight: 700;
+}
+
+.special-invite-card-preview {
+  width: 100%;
+  max-width: 440px;
+  background: #fdfbf6;
+  border: 1px solid #dccba9;
+  border-radius: 10px;
+  padding: 32px 26px;
+  text-align: center;
+  box-shadow: 0 18px 42px rgba(34, 27, 17, 0.12);
+  position: relative;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1d222a;
+}
+
+.special-invite-card-preview::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(186, 151, 86, 0.45);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.special-invite-card-preview-kicker {
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: #98783e;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.special-invite-card-preview-guest {
+  font-size: 25px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  word-break: break-word;
+}
+
+.special-invite-card-preview-copy {
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 12px;
+  color: #5a606b;
+  line-height: 1.6;
+  margin: 0 auto 12px;
+  max-width: 340px;
+}
+
+.special-invite-card-preview-event {
+  font-size: 20px;
+  font-weight: 700;
+  color: #181d25;
+  margin-bottom: 12px;
+}
+
+.special-invite-card-preview-meta {
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 12px;
+  color: #4c525c;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 14px 0 18px;
+}
+
+.special-invite-card-preview-btn {
+  display: inline-block;
+  padding: 11px 26px;
+  border-radius: 7px;
+  background: #1c2330;
+  color: #f8efe0;
+  border: 1px solid #b99754;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.special-invite-revoke-copy {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #4f5e73;
+  margin: 0;
+}
+
+/* Responsive adjustments strictly scoped to Special Invites */
+@media (max-width: 1230px) {
+  .special-invites-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 690px) {
+  .special-invites-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .special-invites-toolbar {
+    padding: 14px;
+  }
+
+  .special-invites-filter-select,
+  .special-invites-filter-date {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .special-invites-date-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .special-invite-details-grid {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .special-invites-table {
+    min-width: 0;
+  }
+
+  .special-invites-table td[data-label="Guest"] {
+    grid-column: 1 / -1;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #f1f4f8;
+  }
+
+  .special-invites-table td[data-label="Email"],
+  .special-invites-table td[data-label="Event"],
+  .special-invites-table td[data-label="Date Sent"],
+  .special-invites-table td[data-label="Date Opened"],
+  .special-invites-table td[data-label="Date Accepted"] {
+    grid-column: 1 / -1;
+  }
+
+  .special-invites-table td[data-label="Email"]::before { content: "Email · "; color: #9aa6b5; font-weight: 700; }
+  .special-invites-table td[data-label="Event"]::before { content: "Event · "; color: #9aa6b5; font-weight: 700; }
+  .special-invites-table td[data-label="Date Sent"]::before { content: "Sent · "; color: #9aa6b5; font-weight: 700; }
+  .special-invites-table td[data-label="Date Opened"]::before { content: "Opened · "; color: #9aa6b5; font-weight: 700; }
+  .special-invites-table td[data-label="Date Accepted"]::before { content: "Accepted · "; color: #9aa6b5; font-weight: 700; }
+}

@@ -1,0 +1,24 @@
+# Supabase Edge Functions configuration for Special Invites
+# Admin functions require valid Supabase JWT verification.
+# Public token-based endpoints and webhook verify their own cryptographic credentials.
+
+[functions.create-special-invitation]
+verify_jwt = true
+
+[functions.resend-special-invitation]
+verify_jwt = true
+
+[functions.revoke-special-invitation]
+verify_jwt = true
+
+[functions.get-special-invitation]
+verify_jwt = false
+
+[functions.open-special-invitation]
+verify_jwt = false
+
+[functions.accept-special-invitation]
+verify_jwt = false
+
+[functions.special-invitation-webhook]
+verify_jwt = false

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#f5f0e6" />
+  <title>A Special Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="invite.css" />
+  <script defer src="../config.js"></script>
+  <script defer src="invite.js"></script>
+</head>
+<body>
+  <main class="invite-page" id="invitePage">
+    <!-- Loading State -->
+    <section class="invite-state invite-loading" id="stateLoading" aria-live="polite">
+      <div class="invite-spinner" aria-hidden="true"></div>
+      <p class="invite-loading-text">Preparing your invitation…</p>
+    </section>
+
+    <!-- Stage 1 & 2: Sealed Envelope Experience -->
+    <section class="invite-stage hidden" id="stageEnvelope" aria-label="Sealed invitation envelope">
+      <div class="envelope-intro">
+        <p class="envelope-kicker">A SPECIAL INVITATION</p>
+        <p class="envelope-for">Exclusively for</p>
+        <h1 class="envelope-guest-name" id="envGuestName"></h1>
+      </div>
+
+      <div class="envelope-scene" id="envelopeScene">
+        <div class="envelope-wrapper" id="envelopeWrapper">
+          <!-- Emerging stationery card preview inside envelope -->
+          <div class="envelope-inner-card" aria-hidden="true">
+            <div class="envelope-inner-card-border">
+              <span class="envelope-inner-kicker">YOU ARE SPECIALLY INVITED</span>
+              <span class="envelope-inner-event" id="envInnerEvent"></span>
+            </div>
+          </div>
+
+          <!-- Envelope back & pocket -->
+          <div class="envelope-pocket" aria-hidden="true">
+            <div class="envelope-fold-left"></div>
+            <div class="envelope-fold-right"></div>
+            <div class="envelope-fold-bottom"></div>
+          </div>
+
+          <!-- Top triangular flap -->
+          <div class="envelope-flap" id="envelopeFlap" aria-hidden="true">
+            <div class="envelope-flap-inner"></div>
+          </div>
+
+          <!-- Interactive accessible wax seal -->
+          <button
+            type="button"
+            class="wax-seal-btn"
+            id="waxSealBtn"
+            aria-label="Open the wax seal to reveal your invitation"
+          >
+            <img src="assets/wax-seal.svg" alt="" class="wax-seal-img" width="84" height="84" />
+            <span class="wax-seal-ripple" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="envelope-controls">
+        <p class="envelope-instruction" id="envelopeInstruction">Open the seal to reveal your invitation.</p>
+        <button type="button" class="envelope-text-trigger" id="envelopeTextTrigger">
+          Open Invitation
+        </button>
+      </div>
+    </section>
+
+    <!-- Stage 3 & 4: Revealed Personalised Invitation Card -->
+    <section class="invite-card-stage hidden" id="stageCard" aria-label="Personalised invitation card">
+      <article class="stationery-card" id="stationeryCard">
+        <div class="stationery-frame">
+          <div class="stationery-ornament" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <span class="ornament-diamond"></span>
+            <span class="ornament-line"></span>
+          </div>
+
+          <p class="card-kicker">YOU ARE SPECIALLY INVITED</p>
+          <h1 class="card-guest-name" id="cardGuestName"></h1>
+
+          <p class="card-lead">It is our pleasure to invite you to</p>
+          <h2 class="card-event-name" id="cardEventName"></h2>
+
+          <p class="card-message">
+            Join us for a memorable occasion as we come together to celebrate this special event.
+          </p>
+
+          <dl class="card-details hidden" id="cardDetailsList">
+            <div class="card-detail-row hidden" id="cardDateRow">
+              <dt>Date</dt>
+              <dd id="cardEventDate"></dd>
+            </div>
+            <div class="card-detail-row hidden" id="cardVenueRow">
+              <dt>Venue</dt>
+              <dd id="cardEventVenue"></dd>
+            </div>
+            <div class="card-detail-row hidden" id="cardHostRow">
+              <dt>Hosted by</dt>
+              <dd id="cardEventHost"></dd>
+            </div>
+          </dl>
+
+          <p class="card-honour">Your presence would be an honour.</p>
+
+          <!-- Action Area (Accept Button) -->
+          <div class="card-action-area" id="cardActionArea">
+            <div class="card-inline-error hidden" id="cardAcceptError" role="alert"></div>
+            <button type="button" class="accept-btn" id="acceptInviteBtn">
+              Accept Invitation
+            </button>
+          </div>
+
+          <!-- Confirmation Area (Accepted State) -->
+          <div class="card-confirmed hidden" id="cardConfirmedArea" role="status" aria-live="polite">
+            <div class="confirmed-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h3 class="confirmed-title">Invitation Accepted</h3>
+            <p class="confirmed-thanks" id="confirmedThanks"></p>
+            <p class="confirmed-body" id="confirmedBody"></p>
+            <p class="confirmed-closing">We look forward to welcoming you.</p>
+            <p class="confirmed-timestamp hidden" id="confirmedTimestamp"></p>
+          </div>
+
+          <div class="stationery-ornament stationery-ornament-bottom" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <span class="ornament-diamond"></span>
+            <span class="ornament-line"></span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Status / Unavailable States (Invalid, Expired, Revoked, Error) -->
+    <section class="invite-state hidden" id="stageStatus" aria-live="polite">
+      <div class="status-card">
+        <div class="stationery-ornament" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <span class="ornament-diamond"></span>
+          <span class="ornament-line"></span>
+        </div>
+        <h1 class="status-title" id="statusTitle">Invitation Unavailable</h1>
+        <p class="status-message" id="statusMessage">
+          We couldn't locate this invitation. Please check your invitation link or contact the event organiser.
+        </p>
+        <button type="button" class="status-retry-btn hidden" id="statusRetryBtn">Try Again</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

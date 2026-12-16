@@ -1,0 +1,737 @@
+/* ==========================================================================
+   Special Invites — Standalone Public Luxury Stationery Experience
+   Isolated page-level styling (never loaded on admin dashboard).
+   Palette: Warm Ivory, Champagne Gold, Deep Charcoal, Crimson Wax Seal.
+   ========================================================================== */
+
+:root {
+  --si-canvas: #f4efe5;
+  --si-canvas-deep: #e9e0cf;
+  --si-paper: #fdfbf6;
+  --si-envelope: #f6efe2;
+  --si-envelope-flap: #ece1cb;
+  --si-envelope-fold: #efe5d2;
+  --si-gold: #b89451;
+  --si-gold-soft: rgba(184, 148, 81, 0.38);
+  --si-gold-dark: #8c6b30;
+  --si-ink: #1b2029;
+  --si-ink-soft: #4e5561;
+  --si-ink-muted: #7a7467;
+  --si-seal: #8b1f26;
+  --si-green: #1d6f52;
+  --si-shadow-lg: 0 28px 65px rgba(27, 21, 13, 0.14), 0 8px 22px rgba(27, 21, 13, 0.08);
+  --si-shadow-card: 0 32px 72px rgba(27, 21, 13, 0.13), 0 4px 16px rgba(27, 21, 13, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--si-ink);
+  background:
+    radial-gradient(circle at 50% 20%, #faf7f0 0%, var(--si-canvas) 55%, var(--si-canvas-deep) 100%);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Subtle organic paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image: radial-gradient(rgba(120, 96, 56, 0.12) 0.5px, transparent 0.5px);
+  background-size: 14px 14px;
+  z-index: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.invite-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 32px);
+}
+
+/* Loading State */
+.invite-state {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+}
+
+.invite-spinner {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(184, 148, 81, 0.28);
+  border-top-color: var(--si-gold-dark);
+  animation: siSpin 0.9s linear infinite;
+}
+
+@keyframes siSpin {
+  to { transform: rotate(360deg); }
+}
+
+.invite-loading-text {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 20px;
+  color: var(--si-ink-muted);
+  letter-spacing: 0.3px;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Stage 1 & 2: Sealed Envelope
+   ========================================================================== */
+
+.invite-stage {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: siFadeIn 0.6s ease both;
+}
+
+@keyframes siFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.envelope-intro {
+  margin-bottom: clamp(22px, 4vw, 34px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.envelope-kicker {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3.2px;
+  text-transform: uppercase;
+  color: var(--si-gold-dark);
+}
+
+.envelope-for {
+  margin: 0 0 6px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--si-ink-muted);
+}
+
+.envelope-guest-name {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(30px, 6vw, 44px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--si-ink);
+  word-break: break-word;
+}
+
+.envelope-scene {
+  width: 100%;
+  max-width: 440px;
+  perspective: 1200px;
+  transition: opacity 0.6s ease, transform 0.7s ease;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.48 / 1;
+  background: var(--si-envelope);
+  border: 1px solid #d7c5a3;
+  border-radius: 12px;
+  box-shadow: var(--si-shadow-lg);
+  transform-style: preserve-3d;
+}
+
+/* Inner stationery card that rises out when opened */
+.envelope-inner-card {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 10%;
+  bottom: 10%;
+  background: var(--si-paper);
+  border: 1px solid #dfcfa9;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 8px 20px rgba(27, 21, 13, 0.1);
+  transform: translateY(0) scale(0.96);
+  opacity: 0;
+  z-index: 2;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.envelope-inner-card-border {
+  height: 100%;
+  border: 1px solid var(--si-gold-soft);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  gap: 8px;
+}
+
+.envelope-inner-kicker {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--si-gold-dark);
+}
+
+.envelope-inner-event {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--si-ink);
+}
+
+/* Envelope Pocket (Front Folds) */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 11px;
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.envelope-fold-left,
+.envelope-fold-right,
+.envelope-fold-bottom {
+  position: absolute;
+  inset: 0;
+}
+
+.envelope-fold-left {
+  background: linear-gradient(135deg, #f3ead8 0%, #ede1cb 100%);
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+}
+
+.envelope-fold-right {
+  background: linear-gradient(225deg, #f3ead8 0%, #ebe0ca 100%);
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+}
+
+.envelope-fold-bottom {
+  background: linear-gradient(0deg, #efe4ce 0%, #f7f0e2 100%);
+  clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+  border-top: 1px solid rgba(200, 178, 138, 0.4);
+}
+
+/* Top Triangular Flap */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  z-index: 4;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.3s;
+  pointer-events: none;
+}
+
+.envelope-flap-inner {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #eadec6 0%, #f5eddd 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 6px 10px rgba(38, 28, 15, 0.14));
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+/* Interactive Wax Seal Button */
+.wax-seal-btn {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  width: 88px;
+  height: 88px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wax-seal-btn:hover,
+.wax-seal-btn:focus-visible {
+  transform: translate(-50%, -50%) scale(1.07);
+}
+
+.wax-seal-btn:focus-visible {
+  outline: 3px solid var(--si-gold);
+  outline-offset: 6px;
+}
+
+.wax-seal-btn:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+.wax-seal-img {
+  width: 84px;
+  height: 84px;
+  display: block;
+  pointer-events: none;
+}
+
+.wax-seal-ripple {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(184, 148, 81, 0.45);
+  animation: siSealPulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes siSealPulse {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  70% { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+.envelope-controls {
+  margin-top: clamp(22px, 4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 0.4s ease;
+}
+
+.envelope-instruction {
+  margin: 0;
+  font-size: 13px;
+  color: var(--si-ink-muted);
+  letter-spacing: 0.2px;
+}
+
+.envelope-text-trigger {
+  background: transparent;
+  border: 1px solid var(--si-gold-soft);
+  color: var(--si-gold-dark);
+  padding: 10px 22px;
+  min-height: 44px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.envelope-text-trigger:hover,
+.envelope-text-trigger:focus-visible {
+  background: rgba(184, 148, 81, 0.12);
+  border-color: var(--si-gold);
+  outline: none;
+}
+
+.envelope-text-trigger:focus-visible {
+  outline: 2px solid var(--si-gold);
+  outline-offset: 3px;
+}
+
+/* Opening Animation Sequence (~1.9s total) */
+.invite-stage.is-opening .wax-seal-btn {
+  transform: translate(-50%, -50%) scale(1.18) rotate(-14deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.invite-stage.is-opening .envelope-controls {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.invite-stage.is-flap-open .envelope-flap {
+  transform: rotateX(-176deg);
+  z-index: 1;
+}
+
+.invite-stage.is-card-rising .envelope-inner-card {
+  opacity: 1;
+  transform: translateY(-48%) scale(1.03);
+}
+
+.invite-stage.is-receding .envelope-intro {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+.invite-stage.is-receding .envelope-scene {
+  opacity: 0;
+  transform: translateY(24px) scale(0.96);
+}
+
+/* ==========================================================================
+   Stage 3 & 4: Personalised Invitation Card
+   ========================================================================== */
+
+.invite-card-stage {
+  width: 100%;
+  max-width: 580px;
+  animation: siCardReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes siCardReveal {
+  from { opacity: 0; transform: translateY(22px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.stationery-card {
+  background: var(--si-paper);
+  border: 1px solid #dccaa6;
+  border-radius: 14px;
+  padding: clamp(12px, 2.5vw, 18px);
+  box-shadow: var(--si-shadow-card);
+  text-align: center;
+}
+
+.stationery-frame {
+  border: 1px solid var(--si-gold-soft);
+  border-radius: 8px;
+  padding: clamp(32px, 6vw, 54px) clamp(20px, 5vw, 48px);
+  position: relative;
+}
+
+.stationery-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stationery-ornament-bottom {
+  margin-top: 30px;
+  margin-bottom: 0;
+}
+
+.ornament-line {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--si-gold), transparent);
+}
+
+.ornament-diamond {
+  width: 7px;
+  height: 7px;
+  background: var(--si-gold);
+  transform: rotate(45deg);
+}
+
+.card-kicker {
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3.2px;
+  text-transform: uppercase;
+  color: var(--si-gold-dark);
+}
+
+.card-guest-name {
+  margin: 0 0 20px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(32px, 6.5vw, 46px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--si-ink);
+  word-break: break-word;
+}
+
+.card-lead {
+  margin: 0 0 10px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(18px, 3vw, 21px);
+  font-style: italic;
+  color: var(--si-ink-muted);
+}
+
+.card-event-name {
+  margin: 0 0 18px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--si-ink);
+  word-break: break-word;
+}
+
+.card-message {
+  margin: 0 auto 24px;
+  max-width: 420px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--si-ink-soft);
+}
+
+.card-details {
+  margin: 0 auto 26px;
+  padding: 20px 18px;
+  border-top: 1px solid #ece2ce;
+  border-bottom: 1px solid #ece2ce;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.card-detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.card-detail-row dt {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--si-gold-dark);
+}
+
+.card-detail-row dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--si-ink);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.card-honour {
+  margin: 0 0 28px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+  color: var(--si-ink-soft);
+}
+
+.card-action-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.accept-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  min-height: 50px;
+  padding: 14px 36px;
+  border-radius: 8px;
+  border: 1px solid var(--si-gold);
+  background: var(--si-ink);
+  color: #f8f0e2;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(27, 32, 41, 0.2);
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.accept-btn:hover:not(:disabled) {
+  background: #283040;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(27, 32, 41, 0.24);
+}
+
+.accept-btn:focus-visible {
+  outline: 3px solid var(--si-gold);
+  outline-offset: 3px;
+}
+
+.accept-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.card-inline-error {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fdf2f2;
+  border: 1px solid #f0c9c9;
+  color: #962f2f;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Confirmation State */
+.card-confirmed {
+  margin-top: 8px;
+  padding: 24px 20px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f6fbf8 0%, #eff8f3 100%);
+  border: 1px solid #c6e4d5;
+  animation: siFadeIn 0.45s ease both;
+}
+
+.confirmed-mark {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--si-green);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.confirmed-title {
+  margin: 0 0 10px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #164e3a;
+}
+
+.confirmed-thanks {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--si-ink);
+}
+
+.confirmed-body {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--si-ink-soft);
+}
+
+.confirmed-closing {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--si-ink-muted);
+}
+
+.confirmed-timestamp {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  color: #5b7c6e;
+}
+
+/* Status / Unavailable States */
+.status-card {
+  background: var(--si-paper);
+  border: 1px solid #dccaa6;
+  border-radius: 14px;
+  padding: clamp(32px, 6vw, 48px) clamp(22px, 5vw, 40px);
+  box-shadow: var(--si-shadow-card);
+}
+
+.status-title {
+  margin: 0 0 14px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(28px, 5vw, 34px);
+  font-weight: 600;
+  color: var(--si-ink);
+}
+
+.status-message {
+  margin: 0 auto;
+  max-width: 390px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--si-ink-soft);
+}
+
+.status-retry-btn {
+  margin-top: 24px;
+  min-height: 44px;
+  padding: 11px 28px;
+  border-radius: 8px;
+  border: 1px solid var(--si-gold);
+  background: var(--si-ink);
+  color: #f8f0e2;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .invite-spinner,
+  .wax-seal-ripple,
+  .invite-stage,
+  .invite-card-stage,
+  .card-confirmed {
+    animation: none !important;
+  }
+
+  .envelope-flap,
+  .envelope-inner-card,
+  .envelope-intro,
+  .envelope-scene,
+  .wax-seal-btn,
+  .envelope-controls {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .wax-seal-btn {
+    width: 74px;
+    height: 74px;
+  }
+
+  .wax-seal-img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .accept-btn {
+    width: 100%;
+    min-width: 0;
+  }
+}

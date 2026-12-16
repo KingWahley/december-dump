@@ -6,5 +6,6 @@
  */
 window.TICKET_APP_CONFIG = {
   supabaseUrl: 'https://omzoekpeuytrrtczogvv.supabase.co',
-  supabaseAnonKey: 'sb_publishable_38FpvGuJp4B_QY_K9XucbA_fUWElMl5'
+  supabaseAnonKey: 'sb_publishable_38FpvGuJp4B_QY_K9XucbA_fUWElMl5',
+  enableSpecialInvites: true
 };
