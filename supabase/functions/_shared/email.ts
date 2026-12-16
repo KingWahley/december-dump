@@ -70,8 +70,8 @@ export function buildEmailContent(params: InvitationEmailParams): {
           <!-- Minimal Personalised Header -->
           <tr>
             <td align="center" style="padding:36px 28px 12px 28px;background-color:#f3efe6;">
-              <p style="margin:0 0 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3.2px;text-transform:uppercase;color:#93743c;font-weight:700;">
-                A SPECIAL INVITATION
+              <p style="margin:0 0 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:#93743c;font-weight:700;line-height:1.5;">
+                A Special Invitation to Join Us at December Dump 2026
               </p>
               <p style="margin:0 0 4px 0;font-family:Georgia,'Times New Roman',serif;font-size:15px;font-style:italic;color:#786c57;">
                 Exclusively for
@@ -85,10 +85,10 @@ export function buildEmailContent(params: InvitationEmailParams): {
           <!-- Full-Width Clickable Luxury Sealed Envelope Artwork -->
           <tr>
             <td align="center" style="padding:8px 0 4px 0;background-color:#f3efe6;">
-              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:block;" aria-label="Tap to break the wax seal and reveal your invitation">
+              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:block;" aria-label="Open your invitation to December Dump 2026">
                 ${envelopeImgUrl
-                  ? `<img src="${envelopeImgUrl}" alt="Sealed ivory invitation envelope with crimson wax seal for ${safeName} — tap to open" width="580" style="display:block;width:100%;max-width:580px;height:auto;border:0;outline:none;text-decoration:none;font-family:Georgia,serif;font-size:16px;color:#6c5c41;" />`
-                  : `<div style="margin:12px 28px;padding:36px 20px;background-color:#f7f1e5;border:1px solid #d9c8a9;border-radius:10px;text-align:center;color:#1e232b;font-size:18px;">Tap to Break the Seal</div>`
+                  ? `<img src="${envelopeImgUrl}" alt="Sealed ivory invitation envelope with crimson wax seal for ${safeName} — open invitation" width="580" style="display:block;width:100%;max-width:580px;height:auto;border:0;outline:none;text-decoration:none;font-family:Georgia,serif;font-size:16px;color:#6c5c41;" />`
+                  : `<div style="margin:12px 28px;padding:36px 20px;background-color:#f7f1e5;border:1px solid #d9c8a9;border-radius:10px;text-align:center;color:#1e232b;font-size:18px;">Open Invitation</div>`
                 }
               </a>
             </td>
@@ -101,7 +101,7 @@ export function buildEmailContent(params: InvitationEmailParams): {
                 <tr>
                   <td align="center" style="border-radius:999px;background-color:#1c2330;">
                     <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:13px 32px;font-family:Arial,Helvetica,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#f7efe0;text-decoration:none;border-radius:999px;border:1px solid #b99754;">
-                      Break the Seal
+                      Open Invitation
                     </a>
                   </td>
                 </tr>
@@ -131,14 +131,14 @@ export function buildEmailContent(params: InvitationEmailParams): {
 </html>`;
 
   const textLines = [
-    "A SPECIAL INVITATION",
+    "A Special Invitation to Join Us at December Dump 2026",
     `Exclusively for ${params.recipientName}`,
     "",
     params.eventName,
     readableDate ? readableDate : "",
     params.venue ? params.venue : "",
     "",
-    "Open your sealed envelope:",
+    "Open Invitation:",
     params.invitationUrl,
     "",
     params.organiserName,
