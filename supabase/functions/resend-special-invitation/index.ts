@@ -6,7 +6,7 @@
 import { handlePreflight, jsonResponse, errorResponse, parseJsonBody } from "../_shared/cors.ts";
 import { createServiceClient, verifyAdminRequest, enforceRateLimit } from "../_shared/auth.ts";
 import { generateSecureToken, sha256Hex } from "../_shared/crypto.ts";
-import { buildInvitationUrl, sendInvitationViaResend } from "../_shared/email.ts";
+import { buildInvitationUrl, sendInvitationEmail } from "../_shared/email.ts";
 
 interface ResendPayload {
   invitation_id?: string;
@@ -120,7 +120,7 @@ Deno.serve(async (req: Request) => {
     .from("special_invitation_delivery_attempts")
     .insert({
       invitation_id: inv.id,
-      provider: "resend",
+      provider: "brevo",
       attempt_status: "pending",
       idempotency_key: idempotencyKey,
       token_version: nextVersion,
@@ -129,7 +129,7 @@ Deno.serve(async (req: Request) => {
     .single();
 
   const organiserName = (Deno.env.get("SPECIAL_INVITES_FROM_NAME") || "MGE Events").trim();
-  const sendResult = await sendInvitationViaResend({
+  const sendResult = await sendInvitationEmail({
     recipientName: inv.full_name,
     recipientEmail: inv.email,
     eventName: eventRow.event_name,
@@ -180,7 +180,7 @@ Deno.serve(async (req: Request) => {
       invitation_id: inv.id,
       activity_type: inv.sent_at ? "invitation_resent" : "email_submitted",
       actor_id: admin.id,
-      metadata: { provider: "resend", token_version: nextVersion },
+      metadata: { provider: "brevo", token_version: nextVersion },
     });
 
     return jsonResponse(req, {

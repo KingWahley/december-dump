@@ -13,7 +13,7 @@ import {
   isValidEmail,
   computeInvitationExpiry,
 } from "../_shared/crypto.ts";
-import { buildInvitationUrl, sendInvitationViaResend } from "../_shared/email.ts";
+import { buildInvitationUrl, sendInvitationEmail } from "../_shared/email.ts";
 
 interface CreatePayload {
   full_name?: string;
@@ -166,7 +166,7 @@ Deno.serve(async (req: Request) => {
     .from("special_invitation_delivery_attempts")
     .insert({
       invitation_id: created.id,
-      provider: "resend",
+      provider: "brevo",
       attempt_status: "pending",
       idempotency_key: deliveryIdempotencyKey,
       token_version: 1,
@@ -174,9 +174,9 @@ Deno.serve(async (req: Request) => {
     .select("id")
     .single();
 
-  // 9. Submit email via Resend
+  // 9. Submit email via Brevo
   const organiserName = (Deno.env.get("SPECIAL_INVITES_FROM_NAME") || "MGE Events").trim();
-  const sendResult = await sendInvitationViaResend({
+  const sendResult = await sendInvitationEmail({
     recipientName: fullName,
     recipientEmail: email,
     eventName: eventRow.event_name,
@@ -214,7 +214,7 @@ Deno.serve(async (req: Request) => {
       invitation_id: created.id,
       activity_type: "email_submitted",
       actor_id: admin.id,
-      metadata: { provider: "resend", token_version: 1 },
+      metadata: { provider: "brevo", token_version: 1 },
     });
 
     return jsonResponse(req, {

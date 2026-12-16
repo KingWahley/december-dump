@@ -19,30 +19,26 @@ Configure the following secrets on your Supabase project before deploying the Ed
 
 ```bash
 supabase secrets set \
-  RESEND_API_KEY="re_xxxxxxxxx" \
-  SPECIAL_INVITES_FROM_EMAIL="invitations@yourdomain.com" \
+  BREVO_API_KEY="xkeysib-xxxxxxxxx" \
+  SPECIAL_INVITES_FROM_EMAIL="your-verified-sender@gmail.com" \
   SPECIAL_INVITES_FROM_NAME="MGE Events" \
   PUBLIC_INVITATION_BASE_URL="https://yourdomain.com/invite" \
-  SPECIAL_INVITES_ALLOWED_ORIGIN="https://yourdomain.com" \
-  RESEND_WEBHOOK_SECRET="whsec_xxxxxxxxx"
+  SPECIAL_INVITES_ALLOWED_ORIGIN="https://yourdomain.com"
 ```
 
 Optional:
 - `SPECIAL_INVITES_REPLY_TO="rsvp@yourdomain.com"`
 
-> **Security:** Never place `RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET`, or `SUPABASE_SERVICE_ROLE_KEY` in `config.js` or any frontend file.
+> **Security:** Never place `BREVO_API_KEY` or `SUPABASE_SERVICE_ROLE_KEY` in `config.js` or any frontend file.
 
 ---
 
-## 3. Resend Email Provider Setup
+## 3. Brevo Email Provider Setup
 
-1. Create an account at [resend.com](https://resend.com) and add your sending domain.
-2. Configure the DNS records provided by Resend: **SPF**, **DKIM**, and **DMARC** (`v=DMARC1; p=quarantine;` or `p=reject;`).
-3. Verify the domain in Resend, then set `SPECIAL_INVITES_FROM_EMAIL` to an address on that domain.
-4. Disable click tracking on the Resend domain/sending settings so sensitive `#token=...` invitation URLs are not rewritten through third-party tracking redirects.
-5. *(Optional, for `Delivered` and `Bounced` status updates)*: In Resend **Webhooks**, add endpoint:
-   `https://<your-project-ref>.supabase.co/functions/v1/special-invitation-webhook`
-   Subscribe to `email.delivered` and `email.bounced`, and store the signing secret as `RESEND_WEBHOOK_SECRET`.
+1. Create a free account at [brevo.com](https://www.brevo.com) (300 transactional emails/day, no custom domain required).
+2. Verify your sender email under **Senders, Domains & Dedicated IPs → Senders** (a personal Gmail or custom domain email both work), then set `SPECIAL_INVITES_FROM_EMAIL` to that exact verified email.
+3. Generate a v3 API key under **SMTP & API → API Keys** (`xkeysib-...`) and set it as `BREVO_API_KEY`.
+4. Under **Transactional → Settings**, disable link click tracking if enabled so `#token=...` invitation links are not rewritten.
 
 ---
 

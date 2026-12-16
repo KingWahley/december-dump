@@ -188,10 +188,10 @@ export function buildEmailContent(params: InvitationEmailParams): {
   };
 }
 
-export async function sendInvitationViaResend(
+export async function sendInvitationEmail(
   params: InvitationEmailParams,
 ): Promise<EmailSendResult> {
-  const apiKey = (Deno.env.get("RESEND_API_KEY") || "").trim();
+  const apiKey = (Deno.env.get("BREVO_API_KEY") || "").trim();
   const fromEmail = (Deno.env.get("SPECIAL_INVITES_FROM_EMAIL") || "").trim();
   const fromName = (Deno.env.get("SPECIAL_INVITES_FROM_NAME") || params.organiserName || "MGE Events").trim();
   const replyTo = (Deno.env.get("SPECIAL_INVITES_REPLY_TO") || "").trim();
@@ -199,34 +199,42 @@ export async function sendInvitationViaResend(
   if (!apiKey || !fromEmail) {
     return {
       ok: false,
-      sanitisedError: "Email service is not configured on the server (missing RESEND_API_KEY or SPECIAL_INVITES_FROM_EMAIL).",
+      sanitisedError: "Email service is not configured on the server (missing BREVO_API_KEY or SPECIAL_INVITES_FROM_EMAIL).",
     };
   }
 
   const { subject, html, text } = buildEmailContent(params);
 
   const payload: Record<string, unknown> = {
-    from: `${fromName} <${fromEmail}>`,
-    to: [params.recipientEmail],
+    sender: {
+      name: fromName,
+      email: fromEmail,
+    },
+    to: [
+      {
+        email: params.recipientEmail,
+        name: params.recipientName,
+      },
+    ],
     subject,
-    html,
-    text,
+    htmlContent: html,
+    textContent: text,
     headers: {
       "X-Entity-Ref-ID": params.idempotencyKey,
     },
   };
 
   if (replyTo) {
-    payload.reply_to = replyTo;
+    payload.replyTo = { email: replyTo };
   }
 
   try {
-    const response = await fetch("https://api.resend.com/emails", {
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${apiKey}`,
+        "api-key": apiKey,
         "Content-Type": "application/json",
-        "Idempotency-Key": params.idempotencyKey,
+        Accept: "application/json",
       },
       body: JSON.stringify(payload),
     });
@@ -242,7 +250,7 @@ export async function sendInvitationViaResend(
 
     return {
       ok: true,
-      providerMessageId: typeof data?.id === "string" ? data.id : undefined,
+      providerMessageId: typeof data?.messageId === "string" ? data.messageId : undefined,
     };
   } catch (err) {
     const message = err instanceof Error ? err.message.slice(0, 200) : "Network error while contacting email provider.";
