@@ -27,6 +27,11 @@ export function buildInvitationUrl(rawToken: string): string {
   return `${base}/#token=${encodeURIComponent(rawToken)}`;
 }
 
+export function buildEnvelopeImageUrl(): string {
+  const base = (Deno.env.get("PUBLIC_INVITATION_BASE_URL") || "").trim().replace(/\/+$/, "");
+  return base ? `${base}/assets/email-envelope.jpg` : "";
+}
+
 export function buildEmailContent(params: InvitationEmailParams): {
   subject: string;
   html: string;
@@ -36,18 +41,15 @@ export function buildEmailContent(params: InvitationEmailParams): {
   const safeEvent = escapeHtml(params.eventName);
   const safeOrganiser = escapeHtml(params.organiserName);
   const safeUrl = escapeHtml(params.invitationUrl);
+  const envelopeImgUrl = escapeHtml(buildEnvelopeImageUrl());
   const readableDate = formatEventDateReadable(params.eventDate);
-  const safeDate = readableDate ? escapeHtml(readableDate) : "";
-  const safeVenue = params.venue ? escapeHtml(params.venue) : "";
 
   // Strip any CR/LF defensively from subject
   const cleanName = params.recipientName.replace(/[\r\n]/g, " ").trim();
   const subject = `${cleanName}, You're Specially Invited`;
 
-  const metaLine = [safeDate, safeVenue].filter(Boolean).join("  &middot;  ");
-
-  // Email-compatible HTML using table layout & inline CSS.
-  // Renders an elegant sealed invitation envelope purely with styled HTML/CSS (works even when external images are blocked).
+  // Ultra-clean, envelope-first luxury HTML email (no "invite to view an invitation" fluff).
+  // The sealed envelope artwork IS the invitation email; clicking it opens the interactive seal-breaking page.
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,106 +57,69 @@ export function buildEmailContent(params: InvitationEmailParams): {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(subject)}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#f4efe6;font-family:Georgia,'Times New Roman',serif;color:#1f242c;-webkit-text-size-adjust:100%;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4efe6;padding:36px 16px;">
+<body style="margin:0;padding:0;background-color:#f3efe6;font-family:Georgia,'Times New Roman',serif;color:#1f242c;-webkit-text-size-adjust:100%;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3efe6;padding:32px 14px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px;background-color:#fcfaf5;border:1px solid #e5dac6;border-radius:14px;overflow:hidden;box-shadow:0 16px 40px rgba(24,20,14,0.08);">
-          <!-- Top champagne accent bar -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px;background-color:#f3efe6;border:1px solid #e3d8c3;border-radius:14px;overflow:hidden;box-shadow:0 16px 40px rgba(24,20,14,0.08);">
+          <!-- Top champagne accent hairline -->
           <tr>
-            <td style="height:5px;background:linear-gradient(90deg,#b89552,#dfc286,#b89552);background-color:#c6a464;font-size:0;line-height:0;">&nbsp;</td>
+            <td style="height:4px;background-color:#c4a15d;font-size:0;line-height:0;">&nbsp;</td>
           </tr>
 
-          <!-- Header Copy -->
+          <!-- Minimal Personalised Header -->
           <tr>
-            <td align="center" style="padding:40px 36px 24px 36px;">
-              <p style="margin:0 0 12px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#9e7d43;font-weight:700;">
-                AN INVITATION ESPECIALLY FOR YOU
+            <td align="center" style="padding:36px 28px 12px 28px;background-color:#f3efe6;">
+              <p style="margin:0 0 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3.2px;text-transform:uppercase;color:#93743c;font-weight:700;">
+                A SPECIAL INVITATION
               </p>
-              <h1 style="margin:0 0 18px 0;font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:1.25;font-weight:400;color:#1b2028;">
-                Dear ${safeName},
+              <p style="margin:0 0 4px 0;font-family:Georgia,'Times New Roman',serif;font-size:15px;font-style:italic;color:#786c57;">
+                Exclusively for
+              </p>
+              <h1 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.2;font-weight:400;color:#1b2028;">
+                ${safeName}
               </h1>
-              <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:#4f5662;max-width:440px;">
-                We are delighted to extend a special invitation to you to join us at <strong style="color:#1b2028;font-weight:700;">${safeEvent}</strong>.
-              </p>
-              <p style="margin:10px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#6c727c;">
-                Your personalised invitation awaits.
-              </p>
             </td>
           </tr>
 
-          <!-- Interactive Sealed Envelope Card (clickable, works with images blocked) -->
+          <!-- Full-Width Clickable Luxury Sealed Envelope Artwork -->
           <tr>
-            <td align="center" style="padding:12px 28px 28px 28px;">
-              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:block;max-width:440px;margin:0 auto;" aria-label="Open your sealed invitation for ${safeName}">
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f6f0e4;border:1px solid #d9c8a9;border-radius:10px;overflow:hidden;box-shadow:0 12px 28px rgba(31,26,18,0.12);">
-                  <!-- Envelope top flap -->
-                  <tr>
-                    <td align="center" style="background-color:#efe6d5;border-bottom:1px solid #dfd0b4;padding:24px 20px 28px 20px;">
-                      <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:2.6px;text-transform:uppercase;color:#8e7240;font-weight:700;">
-                        PRIVATE INVITATION
-                      </p>
-                      <p style="margin:6px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;font-style:italic;color:#6a5d47;">
-                        Exclusively for ${safeName}
-                      </p>
-                    </td>
-                  </tr>
-                  <!-- Wax Seal Medallion -->
-                  <tr>
-                    <td align="center" style="background-color:#f6f0e4;padding:0;">
-                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:-24px auto 0 auto;">
-                        <tr>
-                          <td align="center" valign="middle" width="54" height="54" style="width:54px;height:54px;border-radius:50%;background-color:#8c2329;border:3px solid #b58d4b;color:#f8ebd2;font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:700;letter-spacing:1px;text-align:center;box-shadow:0 6px 14px rgba(100,20,25,0.32);">
-                            VIP
-                          </td>
-                        </tr>
-                      </table>
-                    </td>
-                  </tr>
-                  <!-- Envelope body -->
-                  <tr>
-                    <td align="center" style="padding:18px 24px 26px 24px;">
-                      <p style="margin:0 0 6px 0;font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.3;color:#1e232b;">
-                        ${safeEvent}
-                      </p>
-                      ${metaLine ? `<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#7a6f5d;line-height:1.5;">${metaLine}</p>` : ""}
-                      <p style="margin:14px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#9a7a3e;font-weight:700;">
-                        Tap to break the seal &rarr;
-                      </p>
-                    </td>
-                  </tr>
-                </table>
+            <td align="center" style="padding:8px 0 4px 0;background-color:#f3efe6;">
+              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:block;" aria-label="Tap to break the wax seal and reveal your invitation">
+                ${envelopeImgUrl
+                  ? `<img src="${envelopeImgUrl}" alt="Sealed ivory invitation envelope with crimson wax seal for ${safeName} — tap to open" width="580" style="display:block;width:100%;max-width:580px;height:auto;border:0;outline:none;text-decoration:none;font-family:Georgia,serif;font-size:16px;color:#6c5c41;" />`
+                  : `<div style="margin:12px 28px;padding:36px 20px;background-color:#f7f1e5;border:1px solid #d9c8a9;border-radius:10px;text-align:center;color:#1e232b;font-size:18px;">Tap to Break the Seal</div>`
+                }
               </a>
             </td>
           </tr>
 
-          <!-- Primary CTA Button -->
+          <!-- Quiet Tap-to-Open CTA (also serves as fallback when external images are blocked) -->
           <tr>
-            <td align="center" style="padding:0 36px 32px 36px;">
+            <td align="center" style="padding:12px 28px 30px 28px;background-color:#f3efe6;">
               <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td align="center" style="border-radius:8px;background-color:#1c2330;">
-                    <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:15px 34px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#f7efe0;text-decoration:none;border-radius:8px;border:1px solid #b99754;">
-                      Open Your Invitation
+                  <td align="center" style="border-radius:999px;background-color:#1c2330;">
+                    <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:13px 32px;font-family:Arial,Helvetica,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#f7efe0;text-decoration:none;border-radius:999px;border:1px solid #b99754;">
+                      Break the Seal
                     </a>
                   </td>
                 </tr>
               </table>
+              <p style="margin:18px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#8e7953;font-weight:700;">
+                ${safeEvent}
+              </p>
             </td>
           </tr>
 
-          <!-- Closing & Fallback Link -->
+          <!-- Minimal Footer + Fallback Link -->
           <tr>
-            <td align="center" style="padding:0 36px 36px 36px;border-top:1px solid #eee5d4;">
-              <p style="margin:24px 0 6px 0;font-family:Georgia,'Times New Roman',serif;font-size:15px;font-style:italic;color:#4a515d;">
-                We look forward to welcoming you.
-              </p>
-              <p style="margin:0 0 22px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;letter-spacing:0.8px;color:#1e232b;">
+            <td align="center" style="padding:20px 28px 28px 28px;background-color:#efe9dc;border-top:1px solid #e4d9c4;">
+              <p style="margin:0 0 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:0.8px;color:#3d4450;">
                 ${safeOrganiser}
               </p>
-              <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.6;color:#8c877d;">
-                If the button above does not open, copy and paste this private link into your browser:<br />
-                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="color:#8f6f35;word-break:break-all;">${safeUrl}</a>
+              <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:10.5px;line-height:1.55;color:#8a8275;">
+                Direct link: <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="color:#8f6f35;word-break:break-all;">${safeUrl}</a>
               </p>
             </td>
           </tr>
@@ -166,18 +131,16 @@ export function buildEmailContent(params: InvitationEmailParams): {
 </html>`;
 
   const textLines = [
-    "AN INVITATION ESPECIALLY FOR YOU",
+    "A SPECIAL INVITATION",
+    `Exclusively for ${params.recipientName}`,
     "",
-    `Dear ${params.recipientName},`,
+    params.eventName,
+    readableDate ? readableDate : "",
+    params.venue ? params.venue : "",
     "",
-    `We are delighted to extend a special invitation to you to join us at ${params.eventName}.`,
-    readableDate ? `Date: ${readableDate}` : "",
-    params.venue ? `Venue: ${params.venue}` : "",
-    "",
-    "Your personalised invitation awaits. Open your invitation using the private link below:",
+    "Open your sealed envelope:",
     params.invitationUrl,
     "",
-    "We look forward to welcoming you.",
     params.organiserName,
   ].filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""));
 
