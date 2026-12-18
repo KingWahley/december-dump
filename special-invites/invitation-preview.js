@@ -38,7 +38,8 @@
             Come rewind, play, and connect with us as we celebrate the best moments of the year.
           </div>
           <div class="special-invite-card-preview-copy" style="background:rgba(184,148,81,0.08);border:1px solid rgba(184,148,81,0.25);border-radius:7px;padding:9px 12px;color:#1d222a;">
-            This invite comes with VIP Access for you, a complimentary drink, and 3 tickets giveaway.
+            This invite comes with a VIP access of 3 and a reserved High Stool Table from our Cali Cask And Vine Bar<br />
+            For you to come and have a pleasant End of year Dump
           </div>
           <div class="special-invite-card-preview-copy" style="font-size:11px;color:#6e675c;">
             <strong>Partners:</strong> Wilo, Cali Cask And Vine, Budweiser, Wingside, The Cravers Cafe
