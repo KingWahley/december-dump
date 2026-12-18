@@ -25,6 +25,7 @@
       const metaItems = [
         formattedDate ? `<div>${esc(formattedDate)}</div>` : '',
         venue ? `<div>${esc(venue)}</div>` : '',
+        `<div>Hosted by Marshall &amp; The Gypsies</div>`,
       ].filter(Boolean).join('');
 
       return `

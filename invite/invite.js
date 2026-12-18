@@ -133,7 +133,7 @@
     const eventName = inv.event?.name || '';
     const eventDate = formatEventDate(inv.event?.date);
     const eventVenue = (inv.event?.venue || '').trim();
-    const hostName = (inv.event?.organiser_name || '').trim();
+    const hostName = 'Marshall & The Gypsies';
 
     document.title = eventName ? `Invitation — ${eventName}` : 'A Special Invitation';
 

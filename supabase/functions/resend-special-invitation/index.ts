@@ -128,7 +128,7 @@ Deno.serve(async (req: Request) => {
     .select("id")
     .single();
 
-  const organiserName = (Deno.env.get("SPECIAL_INVITES_FROM_NAME") || "MGE Events").trim();
+  const organiserName = "Marshall & The Gypsies";
   const sendResult = await sendInvitationEmail({
     recipientName: inv.full_name,
     recipientEmail: inv.email,

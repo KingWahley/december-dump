@@ -175,7 +175,7 @@ Deno.serve(async (req: Request) => {
     .single();
 
   // 9. Submit email via Brevo
-  const organiserName = (Deno.env.get("SPECIAL_INVITES_FROM_NAME") || "MGE Events").trim();
+  const organiserName = "Marshall & The Gypsies";
   const sendResult = await sendInvitationEmail({
     recipientName: fullName,
     recipientEmail: email,

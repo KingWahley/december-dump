@@ -70,7 +70,7 @@ Deno.serve(async (req: Request) => {
     return jsonResponse(req, { status: "invalid" }, 200);
   }
 
-  const organiserName = (Deno.env.get("SPECIAL_INVITES_FROM_NAME") || "MGE Events").trim();
+  const organiserName = "Marshall & The Gypsies";
 
   // Return minimum necessary details — never return email, database IDs, or token metadata
   return jsonResponse(req, {
